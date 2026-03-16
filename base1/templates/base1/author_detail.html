@@ -1,0 +1,64 @@
+{% extends 'base1/base.html' %}
+
+{% block title %}{{ author.name }}{% endblock %}
+
+{% block content %}
+<div style="background:white; border-radius:12px; padding:30px; box-shadow:0 2px 8px rgba(0,0,0,0.08);">
+
+    <div style="display:flex; gap:30px; align-items:flex-start; flex-wrap:wrap;">
+        <div>
+            {% if author.portrait %}
+                <img src="{{ author.portrait.url }}" alt="{{ author.name }}"
+                     style="width:200px; height:200px; object-fit:cover; border-radius:12px;">
+            {% else %}
+                <div style="width:200px; height:200px; background:#dfe6e9; border-radius:12px;
+                            display:flex; align-items:center; justify-content:center; font-size:64px;">👤</div>
+            {% endif %}
+        </div>
+
+        <div style="flex:1;">
+            <h1 style="margin-bottom:15px;">{{ author.name }}</h1>
+            <table style="width:100%; border-collapse:collapse;">
+                <tr style="border-bottom:1px solid #eee;">
+                    <td style="padding:10px; color:#888; width:140px;">📧 Email</td>
+                    <td style="padding:10px;">{{ author.email }}</td>
+                </tr>
+                <tr style="border-bottom:1px solid #eee;">
+                    <td style="padding:10px; color:#888;">🎂 Age</td>
+                    <td style="padding:10px;">{{ author.age }}</td>
+                </tr>
+                <tr style="border-bottom:1px solid #eee;">
+                    <td style="padding:10px; color:#888;">👤 Gender</td>
+                    <td style="padding:10px;">{% if author.isman %}Male{% else %}Female{% endif %}</td>
+                </tr>
+                <tr style="border-bottom:1px solid #eee;">
+                    <td style="padding:10px; color:#888;">💰 Salary</td>
+                    <td style="padding:10px;">${{ author.sallery }}</td>
+                </tr>
+                <tr style="border-bottom:1px solid #eee;">
+                    <td style="padding:10px; color:#888;">📅 Joined</td>
+                    <td style="padding:10px;">{{ author.joined|date:"F d, Y" }}</td>
+                </tr>
+                {% if author.personalpage %}
+                <tr style="border-bottom:1px solid #eee;">
+                    <td style="padding:10px; color:#888;">🌐 Website</td>
+                    <td style="padding:10px;"><a href="{{ author.personalpage }}" target="_blank">Visit Page</a></td>
+                </tr>
+                {% endif %}
+            </table>
+        </div>
+    </div>
+
+    {% if author.bio %}
+    <div style="margin-top:25px;">
+        <h3>Bio</h3>
+        <p style="margin-top:10px; line-height:1.7; color:#555;">{{ author.bio }}</p>
+    </div>
+    {% endif %}
+
+    <div style="margin-top:25px; display:flex; gap:10px;">
+        <a href="{% url 'author-update' author.pk %}" class="btn btn-warning">✏️ Edit Author</a>
+        <a href="{% url 'author-list' %}" class="btn btn-primary">← Back to Authors</a>
+    </div>
+</div>
+{% endblock %}

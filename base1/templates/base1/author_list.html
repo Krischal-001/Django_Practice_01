@@ -1,0 +1,37 @@
+{% extends 'base1/base.html' %}
+
+{% block title %}All Authors{% endblock %}
+
+{% block content %}
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:25px;">
+    <h1>All Authors</h1>
+    <a href="{% url 'author-create' %}" class="btn btn-success">+ Add New Author</a>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px;">
+{% for author in authors %}
+    <div style="background:white; border-radius:12px; padding:20px; box-shadow:0 2px 8px rgba(0,0,0,0.08);">
+        {% if author.portrait %}
+            <img src="{{ author.portrait.url }}" alt="{{ author.name }}"
+                 style="width:100%; height:180px; object-fit:cover; border-radius:8px; margin-bottom:12px;">
+        {% else %}
+            <div style="width:100%; height:180px; background:#dfe6e9; border-radius:8px;
+                        display:flex; align-items:center; justify-content:center;
+                        font-size:48px; margin-bottom:12px;">👤</div>
+        {% endif %}
+
+        <h2 style="font-size:18px; margin-bottom:6px;">{{ author.name }}</h2>
+        <p style="color:#636e72; font-size:14px;">📧 {{ author.email }}</p>
+        <p style="color:#636e72; font-size:14px;">🎂 Age: {{ author.age }}</p>
+        <p style="color:#636e72; font-size:14px;">💰 ${{ author.sallery }}</p>
+
+        <div style="margin-top:15px; display:flex; gap:10px;">
+            <a href="{% url 'author-detail' author.pk %}" class="btn btn-primary">👁 View Detail</a>
+            <a href="{% url 'author-update' author.pk %}" class="btn btn-warning">✏️ Edit</a>
+        </div>
+    </div>
+{% empty %}
+    <p>No authors yet. <a href="{% url 'author-create' %}">Add one!</a></p>
+{% endfor %}
+</div>
+{% endblock %}
