@@ -59,6 +59,9 @@
     <div style="margin-top:25px; display:flex; gap:10px;">
         <a href="{% url 'author-update' author.pk %}" class="btn btn-warning">✏️ Edit Author</a>
         <a href="{% url 'author-list' %}" class="btn btn-primary">← Back to Authors</a>
-    </div>
+<form action="{% url 'author-delete' author.id %}" method="POST" style="display:inline;">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Delete</button>
+</form>
 </div>
 {% endblock %}

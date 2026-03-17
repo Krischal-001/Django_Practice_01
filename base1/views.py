@@ -46,3 +46,17 @@ def author_update(request, pk):
         return redirect('author-detail', pk=author.pk)
 
     return render(request, 'base1/author_form.html', {'action': 'Update', 'author': author})
+
+
+def delete_author(request,pk):
+    author=get_object_or_404(Author,pk=pk)
+    if request.method=='POST':
+        author.delete()
+        return redirect('author-list')
+    return render(
+        request,
+        'base1/author_confirm_delete.html',
+        {'author':author}
+    )
+            
+        
